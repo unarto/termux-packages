@@ -1,0 +1,14 @@
+Use strrchr() instead of rindex(). rindex() is a deprecated BSD function
+that Android's bionic libc does not provide.
+
+--- a/examples/pathutils.c
++++ b/examples/pathutils.c
+@@ -135,7 +135,7 @@
+ #ifdef __WIN32__
+   ptype = strrchr(filename, '.');
+ #else
+-  ptype = rindex(filename,'.');
++  ptype = strrchr(filename,'.');
+ #endif
+   // This accounts for the case with a filename without any "." (period).
+   if (!ptype) {
