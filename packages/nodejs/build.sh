@@ -168,6 +168,12 @@ termux_step_configure() {
 	fi
 	# See note above TERMUX_PKG_DEPENDS why we do not use a shared libuv.
 	# When building with ninja, build.ninja is generated for both Debug and Release builds.
+	# Make node-gyp use the headers installed with this package
+	# ($TERMUX_PREFIX/include/node) instead of downloading the official ones
+	# from nodejs.org. The installed headers are patched by common.gypi.patch;
+	# without this flag node-gyp pulls the upstream common.gypi whose android
+	# branch references an undefined android_ndk_path variable and breaks
+	# every native module build ("gyp: Undefined variable android_ndk_path").
 	./configure \
 		--prefix=$TERMUX_PREFIX \
 		--dest-cpu=$DEST_CPU \
@@ -180,6 +186,7 @@ termux_step_configure() {
 		--shared-zlib \
 		--with-intl=system-icu \
 		--cross-compiling \
+		--use-prefix-to-find-headers \
 		--ninja \
 		"${_DEBUG[@]}"
 
